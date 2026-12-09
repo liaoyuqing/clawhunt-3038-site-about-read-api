@@ -19,8 +19,8 @@ recorded logs in this folder; nothing here is estimated.
 
 | Run | Command | Result |
 | --- | --- | --- |
-| PostgreSQL 16 | `TEST_DATABASE_URL=... python -m pytest -v` | `54 passed in 66.80s` |
-| SQLite fallback | `python -m pytest -v` | `54 passed in 1.98s` |
+| PostgreSQL 16 | `TEST_DATABASE_URL=... python -m pytest -v` | `54 passed in 61.71s` |
+| SQLite fallback | `python -m pytest -v` | `54 passed in 1.37s` |
 
 Per-file case counts: `test_timeline_order.py` 5, `test_partner_link_filter.py` 24,
 `test_preview_token.py` 8, `test_brand_story_sanitizer.py` 11, `test_api_contract.py` 6 - 54 total.

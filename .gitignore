@@ -4,3 +4,10 @@ __pycache__/
 .venv/
 .env
 *.log
+!docs/logs/*.log
+!docs/checks/*.log
+/session-id.txt
+/REQUIREMENT.md
+/REVIEW.md
+/REVIEW-ROUND-*.md
+/HANDOFF.md
