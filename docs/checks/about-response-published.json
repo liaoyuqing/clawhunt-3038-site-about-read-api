@@ -1,0 +1,211 @@
+{
+  "site_slug": "demo-member-space",
+  "page_id": "f31969b8-3cb3-4355-b7ba-5a1a800111f3",
+  "version_id": "35b5ff5e-59d3-4d4f-9737-e51b8c1a038d",
+  "version_no": 2,
+  "status": "published",
+  "is_preview": false,
+  "served_at": "2026-12-09T15:56:01Z",
+  "blocks": [
+    {
+      "id": "766451f8-3a9b-4626-a78b-f6905807891c",
+      "block_type": "hero",
+      "position": 0,
+      "title": "Fictional Member Space",
+      "body": {
+        "tagline": "Connecting fictional industry peers"
+      },
+      "timeline": null,
+      "partners": null,
+      "sanitizer_report": null
+    },
+    {
+      "id": "c7fc1386-a858-4bbf-906b-1ac3e12f3340",
+      "block_type": "timeline",
+      "position": 1,
+      "title": "Milestones",
+      "body": null,
+      "timeline": [
+        {
+          "id": "5ac7e668-8b04-4ee6-8f6b-27ccb8fee816",
+          "year": 2021,
+          "month": 11,
+          "title": "Predecessor council",
+          "description": "2021 milestone"
+        },
+        {
+          "id": "78a6fa27-13e4-4645-95a0-2db206f4d8cc",
+          "year": 2022,
+          "month": null,
+          "title": "First site survey (2022, month unknown)",
+          "description": "2022 milestone"
+        },
+        {
+          "id": "35e92802-81d9-4ac0-9081-4c3f15fe0126",
+          "year": 2024,
+          "month": null,
+          "title": "Charter drafted (2024, month unknown)",
+          "description": "2024 milestone"
+        },
+        {
+          "id": "80d9e919-a275-4e0c-acf7-09cba40cd915",
+          "year": 2024,
+          "month": 3,
+          "title": "Spring meetup 2024",
+          "description": "2024 milestone"
+        },
+        {
+          "id": "0f74b84c-84f3-4a46-aef4-79eb8da615a7",
+          "year": 2024,
+          "month": 3,
+          "title": "Spring meetup 2024 (second entry, same key)",
+          "description": "2024 milestone"
+        },
+        {
+          "id": "6b3863d2-1ac7-44e6-a301-6fb1348d34bd",
+          "year": 2024,
+          "month": 8,
+          "title": "Summer forum 2024",
+          "description": "2024 milestone"
+        },
+        {
+          "id": "6e138691-2357-4fc2-834d-18e80f93c22f",
+          "year": 2024,
+          "month": 12,
+          "title": "Founded (December 2024)",
+          "description": "2024 milestone"
+        },
+        {
+          "id": "7d8b0c73-12eb-4439-94e8-9fb29ff4d974",
+          "year": 2025,
+          "month": null,
+          "title": "Pending milestone 2025",
+          "description": "2025 milestone"
+        },
+        {
+          "id": "124052fd-7cc3-4f0a-97d0-1a66a98488dd",
+          "year": 2025,
+          "month": 3,
+          "title": "Expansion phase three",
+          "description": "2025 milestone"
+        }
+      ],
+      "partners": null,
+      "sanitizer_report": null
+    },
+    {
+      "id": "cd2c978b-e787-4197-b874-a64d365c8460",
+      "block_type": "partner_wall",
+      "position": 2,
+      "title": "Partner wall",
+      "body": null,
+      "timeline": null,
+      "partners": [
+        {
+          "id": "75ac944d-354a-49d4-bc51-d3411bb7b8fb",
+          "partner_name": "Fictional Link A",
+          "url": "https://partner-a.example.test/partner-a",
+          "rel": "noopener noreferrer nofollow",
+          "position": 0
+        },
+        {
+          "id": "1fb5b19f-1c9d-4eab-a982-b5be1783b7f0",
+          "partner_name": "Fictional Link B",
+          "url": null,
+          "rel": null,
+          "position": 1
+        },
+        {
+          "id": "d199c0f8-b0e4-4019-aec8-51e53d767b0d",
+          "partner_name": "Fictional Link C",
+          "url": null,
+          "rel": null,
+          "position": 2
+        },
+        {
+          "id": "83d5b2b7-6e44-400d-a698-e991ecabf2f9",
+          "partner_name": "Fictional Link D",
+          "url": null,
+          "rel": null,
+          "position": 3
+        },
+        {
+          "id": "a4942fde-ca5b-4861-b5fc-9d2080f5e155",
+          "partner_name": "Fictional Link E",
+          "url": null,
+          "rel": null,
+          "position": 4
+        },
+        {
+          "id": "7f5858b2-1b9f-40af-8660-f43a75ba82ea",
+          "partner_name": "Fictional Link F",
+          "url": null,
+          "rel": null,
+          "position": 5
+        },
+        {
+          "id": "18b4f5d5-6791-45c0-812f-957aed323c46",
+          "partner_name": "Fictional Link G",
+          "url": "https://partner-g.example.test/about",
+          "rel": "noopener noreferrer nofollow",
+          "position": 6
+        },
+        {
+          "id": "870b0133-f122-4370-a47c-605109ba8714",
+          "partner_name": "Fictional Link H",
+          "url": "HTTPS://partner-h.example.test/x?y=1",
+          "rel": "noopener noreferrer nofollow",
+          "position": 7
+        },
+        {
+          "id": "6c56dd02-139f-4994-8909-0857c327926a",
+          "partner_name": "Fictional Link I",
+          "url": null,
+          "rel": null,
+          "position": 8
+        },
+        {
+          "id": "199510fc-dce8-4365-8be9-5b27e53e689c",
+          "partner_name": "Fictional Link J",
+          "url": null,
+          "rel": null,
+          "position": 9
+        },
+        {
+          "id": "9e1847de-7ef5-490f-a3ac-2f5d7c6e618a",
+          "partner_name": "Fictional Link K",
+          "url": "https://user:pw@partner-k.example.test/",
+          "rel": "noopener noreferrer nofollow",
+          "position": 10
+        },
+        {
+          "id": "1d2024e4-ac5c-4b63-9332-6b9b1146289c",
+          "partner_name": "Fictional Link L",
+          "url": null,
+          "rel": null,
+          "position": 11
+        }
+      ],
+      "sanitizer_report": {
+        "links_total": 12,
+        "links_allowed": 4,
+        "links_blocked": 8
+      }
+    },
+    {
+      "id": "bf70f06c-cda6-400f-823c-17b73917cc6d",
+      "block_type": "brand_story",
+      "position": 3,
+      "title": "Our story",
+      "body": "<p>Since 2021 <b>we</b> have grown.</p><a>bad link</a><a href=\"https://fictional.example.test/news\">good link</a><ul><li>item &amp; note</li></ul>",
+      "timeline": null,
+      "partners": null,
+      "sanitizer_report": {
+        "removed_tags": 3,
+        "removed_attrs": 6,
+        "bytes_before": 356,
+        "bytes_after": 146
+      }
+    }
+  ]
+}

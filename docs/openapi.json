@@ -1,0 +1,355 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Member Space Site API",
+    "description": "\nPublic read endpoint of the member-space website:\n\n* `timeline` nodes are ordered by `year` ascending, then `month` ascending with rows whose\n  `month` is empty placed first inside their year; equal keys keep insertion order.\n* `partner_wall` links are emitted only when they are absolute `https` URLs; every other\n  scheme (`javascript:`, `data:`, `http:`, relative paths, non-string values) is emitted as\n  `null`, and `rel` is fixed to `noopener noreferrer nofollow`.\n* `brand_story` HTML is re-sanitized against an allow-list on every read.\n* Without `preview_token` only the published version is returned. An invalid token is\n  rejected with HTTP 403. A valid token returns the latest draft version.\n",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/site/about": {
+      "get": {
+        "tags": [
+          "site"
+        ],
+        "summary": "Read the published about page",
+        "operationId": "read_about_api_site_about_get",
+        "parameters": [
+          {
+            "name": "preview_token",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Preview token issued by the content-management workbench. Omit it to read the published version.",
+              "title": "Preview Token"
+            },
+            "description": "Preview token issued by the content-management workbench. Omit it to read the published version."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AboutPageOut"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "preview_token was supplied but is invalid or expired"
+          },
+          "404": {
+            "description": "Unknown site slug"
+          },
+          "409": {
+            "description": "The site has no published about page version"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AboutPageOut": {
+        "properties": {
+          "site_slug": {
+            "type": "string",
+            "title": "Site Slug"
+          },
+          "page_id": {
+            "type": "string",
+            "title": "Page Id"
+          },
+          "version_id": {
+            "type": "string",
+            "title": "Version Id"
+          },
+          "version_no": {
+            "type": "integer",
+            "title": "Version No"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "published",
+              "draft"
+            ],
+            "title": "Status"
+          },
+          "is_preview": {
+            "type": "boolean",
+            "title": "Is Preview"
+          },
+          "served_at": {
+            "type": "string",
+            "title": "Served At"
+          },
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/BlockOut"
+            },
+            "type": "array",
+            "title": "Blocks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "site_slug",
+          "page_id",
+          "version_id",
+          "version_no",
+          "status",
+          "is_preview",
+          "served_at",
+          "blocks"
+        ],
+        "title": "AboutPageOut"
+      },
+      "BlockOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "block_type": {
+            "type": "string",
+            "title": "Block Type"
+          },
+          "position": {
+            "type": "integer",
+            "title": "Position"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "body": {
+            "title": "Body"
+          },
+          "timeline": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/TimelineNodeOut"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timeline"
+          },
+          "partners": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PartnerLinkOut"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Partners"
+          },
+          "sanitizer_report": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sanitizer Report"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "block_type",
+          "position"
+        ],
+        "title": "BlockOut"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "PartnerLinkOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "partner_name": {
+            "type": "string",
+            "title": "Partner Name"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url",
+            "description": "Absolute https URL, or null when the stored link fails the protocol check."
+          },
+          "rel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rel",
+            "description": "Fixed link relation value; null only when url is null.",
+            "default": "noopener noreferrer nofollow"
+          },
+          "position": {
+            "type": "integer",
+            "title": "Position"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "partner_name",
+          "position"
+        ],
+        "title": "PartnerLinkOut"
+      },
+      "TimelineNodeOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "month": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Month"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "year",
+          "month",
+          "title"
+        ],
+        "title": "TimelineNodeOut"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
